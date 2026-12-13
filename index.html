@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кулинарная книга</title>
+  <link rel="icon" href="./book-logo.svg?v=3" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=3">
+  <script type="module" src="./js/app.js?v=3"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#catalog" aria-label="Кулинарная книга — каталог"><img class="brand-mark" src="./book-logo.svg?v=3" width="36" height="36" alt=""> <span>Кулинарная<br>книга</span></a>
+      <nav class="nav" aria-label="Разделы книги рецептов">
+        <a href="#catalog" data-tab="catalog" aria-current="page">Каталог</a>
+        <a href="#favorites" data-tab="favorites">Избранное <span id="fav-count" class="nav-count">0</span></a>
+        <a href="#mine" data-tab="mine">Мои рецепты <span id="mine-count" class="nav-count">0</span></a>
+      </nav>
+      <button class="button primary add-button" id="add-recipe" type="button"><span aria-hidden="true">＋</span> Добавить рецепт</button>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-content"><p class="eyebrow" id="page-kicker">ЛИЧНАЯ КНИГА РЕЦЕПТОВ</p><h1 id="page-title">Что сегодня<br>приготовим<span class="accent">?</span></h1><p id="page-description">Открывай новые блюда, сохраняй любимые и собирай свою коллекцию рецептов.</p></div>
+      <div class="hero-art" aria-hidden="true"><div class="plate"><div class="plate-inner"><span class="food food-a"></span><span class="food food-b"></span><span class="food food-c"></span><span class="leaf leaf-a"></span><span class="leaf leaf-b"></span><span class="leaf leaf-c"></span><span class="seed seed-a"></span><span class="seed seed-b"></span><span class="seed seed-c"></span></div></div><div class="art-label">Маленькие<br>кулинарные открытия.</div></div>
+    </section>
+    <div id="storage-warning" class="warning" role="status" hidden></div>
+    <section class="collection" aria-labelledby="collection-title">
+      <div class="section-head"><div><p class="eyebrow section-kicker" id="section-kicker">ВДОХНОВЕНИЕ НА КАЖДЫЙ ДЕНЬ</p><h2 id="collection-title">Все рецепты</h2></div><button id="refresh" type="button" class="button secondary">↻ Обновить каталог</button></div>
+      <form class="filters" id="filters" role="search">
+        <label class="search-field">Поиск по названию или ингредиентам<input id="query" type="search" placeholder="Например, паста или курица" maxlength="100"></label>
+        <label>Тип блюда<select id="meal"><option value="">Все блюда</option></select></label>
+        <label>Время<select id="duration"><option value="">Любое</option><option value="30">До 30 минут</option><option value="60">До 60 минут</option></select></label>
+        <label>Сортировка<select id="sort"><option value="default">По умолчанию</option><option value="time-asc">Сначала быстрые</option><option value="time-desc">Сначала долгие</option><option value="name">По названию</option></select></label>
+        <button id="reset-filters" type="button" class="button quiet">Сбросить</button>
+      </form>
+      <div class="results-line"><p id="result-count" role="status" aria-live="polite"></p></div>
+      <div id="catalog-notice" class="catalog-notice" role="status" hidden><span id="catalog-notice-text">Не удалось загрузить рецепты. Показана резервная подборка.</span><button type="button" class="button secondary" data-action="retry">Повторить запрос</button></div>
+      <div id="catalog-status" class="status" role="status"><h3>Загружаем рецепты</h3><p>Если каталог не появился, обновите страницу.</p></div>
+      <div id="recipe-grid" class="recipe-grid" aria-label="Список рецептов"></div>
+    </section>
+
+  </main>
+  <dialog id="detail-dialog" class="dialog detail-dialog" aria-labelledby="detail-title">
+    <button class="close-button" type="button" data-close="detail-dialog" aria-label="Закрыть рецепт">×</button><div id="detail-content"></div>
+  </dialog>
+  <dialog id="editor-dialog" class="dialog editor-dialog" aria-labelledby="editor-title">
+    <button class="close-button" type="button" data-close="editor-dialog" aria-label="Закрыть форму">×</button>
+    <p class="eyebrow">ТВОЯ КОЛЛЕКЦИЯ</p><h2 id="editor-title">Новый рецепт</h2><p class="muted">Запиши любимое блюдо, чтобы не потерять его.</p>
+    <form id="recipe-form" novalidate>
+      <label>Название *<input id="recipe-name" name="name" type="text" placeholder="Например, Овсянка с ягодами" aria-describedby="error-name" required><small>2–80 символов</small><span class="field-error" id="error-name"></span></label>
+      <div class="form-row"><label>Тип блюда<select id="recipe-meal" name="meal"></select></label><label>Время, мин *<input id="recipe-time" name="time" type="number" min="1" max="720" step="1" placeholder="15" aria-describedby="error-time" required><span class="field-error" id="error-time"></span></label><label>Порции<input id="recipe-servings" name="servings" type="number" min="1" max="50" step="1" value="2" aria-describedby="error-servings"><span class="field-error" id="error-servings"></span></label></div>
+      <label>Ингредиенты *<textarea id="recipe-ingredients" name="ingredients" rows="4" placeholder="Овсяные хлопья — 100 г&#10;Молоко — 200 мл" aria-describedby="error-ingredients" required></textarea><small>Каждый ингредиент с новой строки (1–30 строк, до 200 символов в каждой)</small><span class="field-error" id="error-ingredients"></span></label>
+      <label>Приготовление *<textarea id="recipe-instructions" name="instructions" rows="4" placeholder="Нагреть молоко.&#10;Добавить хлопья и варить 5 минут." aria-describedby="error-instructions" required></textarea><small>Каждый шаг с новой строки (1–20 строк, до 500 символов в каждой)</small><span class="field-error" id="error-instructions"></span></label>
+      <p id="form-error" class="field-error" role="alert" hidden></p>
+      <div class="form-actions"><button type="button" class="button secondary" data-close="editor-dialog">Отмена</button><button type="submit" class="button primary" id="save-recipe">Сохранить рецепт</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" class="dialog confirm-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Удалить рецепт?</h2><p id="delete-description" class="muted"></p><div class="form-actions"><button class="button secondary" data-close="delete-dialog" type="button">Отмена</button><button class="button danger" id="confirm-delete" type="button">Удалить</button></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
